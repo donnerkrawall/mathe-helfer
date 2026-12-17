@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F9F6" />
+    <meta
+      name="description"
+      content="Zwei Mathe-Projekte zur Auswahl: Mathe Helfer für Gleichungen, Brüche und Prozentrechnung sowie Klassenschloss für Arbeitsblätter."
+    />
+    <title>Mathe-Projekte – Projekt auswählen</title>
+    <link rel="stylesheet" href="./assets/auswahl.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#auswahl">Direkt zur Auswahl</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="./" aria-label="Startseite der Mathe-Projekte">
+          <span class="brand-mark" aria-hidden="true">2</span>
+          <span class="brand-name">Mathe-Projekte</span>
+        </a>
+        <p class="header-note">Für den Matheunterricht.</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro" aria-labelledby="seitentitel">
+        <p class="eyebrow">Zwei Projekte zur Auswahl</p>
+        <h1 id="seitentitel">Welches Projekt möchtest du öffnen?</h1>
+        <p class="lead">
+          Hier kannst du zwischen zwei Mathe-Projekten wählen: dem Mathe Helfer für Rechenwege und
+          dem Klassenschloss für Arbeitsblätter.
+        </p>
+      </section>
+
+      <section class="choices" id="auswahl" aria-label="Projekte">
+        <a class="project" href="rechenhelfer/" aria-labelledby="titel-rechenhelfer">
+          <span class="project-glyph glyph-formula" aria-hidden="true">x = ?</span>
+          <div class="project-body">
+            <h2 id="titel-rechenhelfer">Mathe Helfer</h2>
+            <p>
+              Gleichungen, Brüche und Prozentrechnung mit Rechenweg. Du gibst eine Aufgabe ein und
+              bekommst die Lösung Schritt für Schritt erklärt. Ohne Login, direkt im Browser.
+            </p>
+          </div>
+          <span class="project-action">Mathe Helfer öffnen</span>
+        </a>
+
+        <a class="project" href="klassenschloss/" aria-labelledby="titel-klassenschloss">
+          <span class="project-glyph glyph-lock" aria-hidden="true">
+            <svg
+              viewBox="0 0 64 64"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              focusable="false"
+            >
+              <rect x="12" y="28" width="40" height="28" rx="2" />
+              <path d="M21 28V20a11 11 0 0 1 22 0v8" />
+              <circle cx="32" cy="40" r="3" />
+              <path d="M32 43v6" />
+            </svg>
+          </span>
+          <div class="project-body">
+            <h2 id="titel-klassenschloss">Klassenschloss</h2>
+            <p>
+              Arbeitsblätter als Schloss für Lehrkraft und Schüler. Die Klasse löst Aufgaben auf
+              Papier, trägt ihre Ergebnisse ein und öffnet das Schloss mit der selbst gerechneten
+              Summe.
+            </p>
+          </div>
+          <span class="project-action">Klassenschloss öffnen</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p>Mathe Helfer und Klassenschloss</p>
+        <p>Beide Projekte liegen in diesem Repository.</p>
+      </div>
+    </footer>
+  </body>
+</html>
