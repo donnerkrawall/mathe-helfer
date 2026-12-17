@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F9F6" />
+    <meta
+      name="description"
+      content="Klassenschloss ist eine Flask-App für Arbeitsblätter als Schloss. Sie läuft nicht auf GitHub Pages, sondern auf einem eigenen Python-Server."
+    />
+    <title>Klassenschloss – Hinweis</title>
+    <link rel="stylesheet" href="../assets/auswahl.css" />
+    <style>
+      .info-box {
+        max-width: 720px;
+        margin: 28px 0 64px;
+        padding: 26px 24px;
+        border: 1px solid #7f8f83;
+        border-top: 4px solid #123d2c;
+        border-radius: 2px;
+        background: #ffffff;
+      }
+      .info-box h2 {
+        margin: 0 0 10px;
+        font-family: 'STIX Two Text Variable', Georgia, serif;
+        font-size: 1.6rem;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .info-box p {
+        margin: 0 0 14px;
+        color: #58655c;
+        line-height: 1.6;
+      }
+      .info-box p:last-child {
+        margin-bottom: 0;
+      }
+      .info-link {
+        display: inline-block;
+        min-height: 48px;
+        margin: 4px 14px 6px 0;
+        padding: 12px 18px;
+        border: 1px solid #123d2c;
+        border-radius: 2px;
+        background: #123d2c;
+        color: #ffffff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .info-link--secondary {
+        border-color: #7f8f83;
+        background: #ffffff;
+        color: #152019;
+      }
+      @media (max-width: 520px) {
+        .info-link {
+          display: block;
+          width: 100%;
+          text-align: center;
+        }
+        .info-box {
+          padding: 20px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="../" aria-label="Zurück zur Auswahl">
+          <span class="brand-mark" aria-hidden="true">2</span>
+          <span class="brand-name">Mathe-Projekte</span>
+        </a>
+        <p class="header-note">Für den Matheunterricht.</p>
+      </div>
+    </header>
+
+    <main class="wrap" id="inhalt">
+      <section class="intro" aria-labelledby="seitentitel">
+        <p class="eyebrow">Projekt 2</p>
+        <h1 id="seitentitel">Klassenschloss</h1>
+        <p class="lead">
+          Arbeitsblätter als Schloss für Lehrkraft und Schüler. Die App läuft mit Python, Flask
+          und einer SQLite-Datenbank.
+        </p>
+      </section>
+
+      <section class="info-box" aria-labelledby="hinweis-titel">
+        <h2 id="hinweis-titel">Warum ist Klassenschloss hier nicht geöffnet?</h2>
+        <p>
+          GitHub Pages liefert nur statische Dateien aus. Klassenschloss braucht einen Python-Server
+          mit Datenbank, damit Anmeldung, Lösungen und Schloss funktionieren. Deshalb ist Mathe
+          Helfer hier online, Klassenschloss startest du auf deinem Computer oder einem eigenen
+          Server.
+        </p>
+        <p>
+          Die Anleitung zum Starten und Veröffentlichen steht auf Deutsch in der README im Ordner
+          <code>klassenschloss/</code>.
+        </p>
+        <p>
+          <a class="info-link" href="../">Zurück zur Auswahl</a>
+          <a
+            class="info-link info-link--secondary"
+            href="https://github.com/donnerkrawall/mathe-helfer/tree/main/klassenschloss"
+            >Klassenschloss auf GitHub ansehen</a
+          >
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p>Mathe Helfer und Klassenschloss</p>
+        <p>Beide Projekte liegen in diesem Repository.</p>
+      </div>
+    </footer>
+  </body>
+</html>
