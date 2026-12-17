@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Klassenschloss – Arbeitsblätter als Schloss{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="kicker">Mathe-Schulprojekt</p>
+    <h1 id="hero-title">Arbeitsblätter als Schloss.</h1>
+    <p class="lead">
+      Die Klasse löst Aufgaben auf Papier und trägt die Ergebnisse hier ein. Wer die Ergebnisse
+      richtig addiert und die Summe als Code eingibt, öffnet das Schloss.
+    </p>
+  </div>
+  <div class="hero-lock" aria-hidden="true">
+    <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      <rect x="19" y="42" width="58" height="40" rx="3" />
+      <path d="M31 42V29a17 17 0 0 1 34 0v13" />
+      <circle cx="48" cy="59" r="4" />
+      <path d="M48 63v9" />
+    </svg>
+  </div>
+</section>
+
+<section class="path-grid" aria-label="Bereiche">
+  <article class="path-card">
+    <h2>Für Lehrkräfte</h2>
+    <p>
+      Gruppen mit Beitrittscode anlegen, Arbeitsblätter nur mit Aufgabennummern und Lösungen
+      pflegen und sehen, wer welches Schloss geöffnet hat.
+    </p>
+    <div class="path-actions">
+      {% if current_teacher %}
+        <a class="button button--primary" href="{{ url_for('lehrer_dashboard') }}">Zur Übersicht</a>
+      {% else %}
+        <a class="button button--primary" href="{{ url_for('lehrer_anmelden') }}">Anmelden</a>
+        <a class="text-link" href="{{ url_for('lehrer_registrieren') }}">Konto erstellen</a>
+      {% endif %}
+    </div>
+  </article>
+
+  <article class="path-card">
+    <h2>Für Schülerinnen und Schüler</h2>
+    <p>
+      Mit Gruppencode, Spitzname und eigener vierstelliger PIN beitreten, Ergebnisse eintragen und
+      die Summe selbst ausrechnen. Keine E-Mail, kein echter Name.
+    </p>
+    <div class="path-actions">
+      {% if current_student %}
+        <a class="button button--primary" href="{{ url_for('schueler_liste') }}">Zu meinen Arbeitsblättern</a>
+      {% else %}
+        <a class="button button--primary" href="{{ url_for('schueler_join') }}">Gruppe beitreten</a>
+      {% endif %}
+    </div>
+  </article>
+</section>
+
+<section class="how" aria-labelledby="how-title">
+  <h2 id="how-title">So funktioniert das Schloss</h2>
+  <ol class="step-list">
+    <li>
+      <span class="step-number" aria-hidden="true">1</span>
+      <h3>Aufgaben lösen</h3>
+      <p>Rechne die Aufgaben auf deinem Papier-Arbeitsblatt und trage jedes Ergebnis in das Feld ein.</p>
+    </li>
+    <li>
+      <span class="step-number" aria-hidden="true">2</span>
+      <h3>Selbst addieren</h3>
+      <p>Addiere deine Ergebnisse. Die App zeigt dir die Summe nicht an – das ist deine Aufgabe.</p>
+    </li>
+    <li>
+      <span class="step-number" aria-hidden="true">3</span>
+      <h3>Code eingeben</h3>
+      <p>Gib deine Summe als Code ein. Stimmt sie, öffnet sich das Schloss. Bei Bedarf hilft ein Tipp.</p>
+    </li>
+  </ol>
+</section>
+{% endblock %}

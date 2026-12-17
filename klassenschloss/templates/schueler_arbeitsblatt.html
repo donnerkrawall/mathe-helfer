@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}{{ worksheet.title }} – Klassenschloss{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('schueler_liste') }}">Zurück zu den Arbeitsblättern</a>
+
+<div class="page-head">
+  <div>
+    <p class="kicker">Gruppe „{{ student.group_name }}“ · {{ student.nickname }}</p>
+    <h1>{{ worksheet.title }}</h1>
+  </div>
+</div>
+
+{% if unlocked %}
+  <section class="unlocked-panel" aria-labelledby="geoeffnet-titel">
+    <div class="lock-figure lock-figure--open" aria-hidden="true">
+      <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <rect class="lock-body" x="19" y="42" width="58" height="40" rx="3" />
+        <path class="lock-shackle" d="M31 42V29a17 17 0 0 1 34 0v13" />
+        <circle cx="48" cy="59" r="4" />
+        <path d="M48 63v9" />
+        <path class="lock-spark" d="M13 31l6 4" />
+        <path class="lock-spark" d="M83 31l-6 4" />
+        <path class="lock-spark" d="M48 12v6" />
+      </svg>
+    </div>
+    <div>
+      <h2 id="geoeffnet-titel">Schloss geöffnet!</h2>
+      <p>Du hast den Code geknackt. Deine Ergebnisse sind gespeichert.</p>
+    </div>
+  </section>
+{% endif %}
+
+<section class="worksheet-panel" aria-labelledby="aufgaben-titel">
+  <form
+    method="post"
+    action="{{ url_for('schueler_arbeitsblatt_aktion', worksheet_id=worksheet.id) }}"
+    id="worksheet-form"
+    data-tip-endpoint="{{ url_for('schueler_tipp', worksheet_id=worksheet.id) }}"
+    novalidate
+  >
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
+
+    <div class="section-head">
+      <div>
+        <h2 id="aufgaben-titel">Aufgaben</h2>
+        <p class="panel-note">
+          {% if unlocked %}
+            Deine Ergebnisse sind gespeichert.
+          {% else %}
+            Trage deine Ergebnisse ein und speichere sie zwischendurch.
+          {% endif %}
+        </p>
+      </div>
+    </div>
+
+    <div class="task-list">
+      {% for task in tasks %}
+        {% set saved = answers.get(task.id, '') %}
+        {% set used = tip_counts.get(task.id, 0) %}
+        <article class="task-item" aria-labelledby="task-heading-{{ task.id }}">
+          <div class="task-head">
+            <h3 id="task-heading-{{ task.id }}">Aufgabe {{ task.label }}</h3>
+            <span class="tip-usage" data-tip-usage="{{ task.id }}">{% if used > 0 %}Tipps: {{ used }} von 3{% endif %}</span>
+          </div>
+
+          <div class="task-answer">
+            <label for="answer-{{ task.id }}">Dein Ergebnis</label>
+            <input
+              id="answer-{{ task.id }}"
+              name="answer_{{ task.id }}"
+              type="text"
+              value="{{ saved }}"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="64"
+              placeholder="Dein Ergebnis"
+              {% if unlocked %}readonly{% endif %}
+            />
+          </div>
+
+          <div class="tip-area">
+            <button
+              type="button"
+              class="button button--secondary button--small tip-toggle"
+              aria-expanded="false"
+              aria-controls="tip-panel-{{ task.id }}"
+              data-task-id="{{ task.id }}"
+              data-task-label="{{ task.label }}"
+              data-tips-used="{{ used }}"
+              data-tip-button
+              {% if used >= 3 %}disabled{% endif %}
+            >{% if used >= 3 %}Alle 3 Tipps genutzt{% else %}Tipp{% endif %}</button>
+
+            <div class="tip-panel" id="tip-panel-{{ task.id }}" hidden>
+              <h4>Tipp für Aufgabe {{ task.label }}</h4>
+              {% if tips_enabled %}
+                <p class="field-hint">
+                  Tippe die Aufgabe ab oder mache ein Foto. Das Foto wird nur für den Tipp
+                  verschickt und nicht gespeichert. Die KI nennt nie das Endergebnis.
+                </p>
+                <div class="field">
+                  <label for="tip-text-{{ task.id }}">Aufgabe abtippen</label>
+                  <textarea id="tip-text-{{ task.id }}" rows="3" maxlength="1500" placeholder="Schreibe die Aufgabe hier ab ..." data-tip-text></textarea>
+                </div>
+                <div class="field">
+                  <label for="tip-image-{{ task.id }}">Oder Foto aufnehmen oder auswählen</label>
+                  <input id="tip-image-{{ task.id }}" type="file" accept="image/jpeg,image/png,image/webp" data-tip-image />
+                  <p class="field-hint">JPG, PNG oder WEBP, höchstens 5 MB. Das Foto wird nicht gespeichert.</p>
+                </div>
+                <div class="tip-actions">
+                  <button type="button" class="button button--primary button--small" data-tip-submit>{% if used == 0 %}Tipp holen{% else %}Noch einen Tipp holen{% endif %}</button>
+                  <button type="button" class="button button--ghost button--small" data-tip-close>Schließen</button>
+                </div>
+                <p class="tip-feedback" role="status" aria-live="polite" data-tip-feedback hidden></p>
+                <div class="tip-result" data-tip-result hidden></div>
+              {% else %}
+                <p class="tip-disabled-note">
+                  Die KI-Tipps sind gerade nicht eingerichtet. Frag deine Lehrkraft. Alle anderen
+                  Funktionen funktionieren normal.
+                </p>
+                <div class="tip-actions">
+                  <button type="button" class="button button--ghost button--small" data-tip-close>Schließen</button>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if not unlocked %}
+      <section class="lock-panel" aria-labelledby="schloss-titel" data-pause-seconds="{{ pause_seconds }}">
+        <div class="lock-panel-head">
+          <div>
+            <h2 id="schloss-titel">Schloss öffnen</h2>
+            <p class="panel-note">
+              Addiere deine Ergebnisse selbst. Gib die Summe als Code ein. Die App zeigt die Summe
+              nie an.
+            </p>
+          </div>
+          <div class="lock-mini" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <rect x="19" y="42" width="58" height="40" rx="3" />
+              <path d="M31 42V29a17 17 0 0 1 34 0v13" />
+              <circle cx="48" cy="59" r="4" />
+              <path d="M48 63v9" />
+            </svg>
+          </div>
+        </div>
+
+        {% if pause_seconds > 0 %}
+          <div class="pause-note" role="alert" data-pause-note>
+            Das Schloss ist kurz gesperrt. Du kannst es in
+            <strong data-pause-countdown>{{ pause_seconds }}</strong> Sekunden wieder versuchen.
+          </div>
+        {% endif %}
+
+        <div class="field">
+          <label for="code">Dein Code (die Summe deiner Ergebnisse)</label>
+          <input
+            id="code"
+            name="code"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="64"
+            placeholder="Summe als Zahl oder Bruch"
+            data-code-input
+            {% if pause_seconds > 0 %}disabled{% endif %}
+          />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" name="action" value="save" class="button button--secondary">Ergebnisse speichern</button>
+          <button type="submit" name="action" value="unlock" class="button button--primary" data-unlock-button {% if pause_seconds > 0 %}disabled{% endif %}>Schloss öffnen</button>
+        </div>
+      </section>
+    {% endif %}
+  </form>
+</section>
+{% endblock %}

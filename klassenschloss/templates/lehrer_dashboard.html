@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Übersicht – Klassenschloss{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="kicker">Für Lehrkräfte</p>
+    <h1>Übersicht</h1>
+    <p class="lead">Angemeldet als {{ teacher.username }}. Lege Gruppen und Arbeitsblätter an.</p>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+  <section class="panel" aria-labelledby="gruppen-titel">
+    <div class="panel-head">
+      <h2 id="gruppen-titel">Gruppen</h2>
+      <span class="count">{{ groups|length }}</span>
+    </div>
+
+    <form method="post" action="{{ url_for('lehrer_gruppe_erstellen') }}" class="inline-form" novalidate>
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
+      <label class="sr-only" for="group-name">Name der Gruppe</label>
+      <input id="group-name" name="name" type="text" maxlength="60" placeholder="z. B. Klasse 7b" autocomplete="off" />
+      <button type="submit" class="button button--primary button--small">Gruppe erstellen</button>
+    </form>
+
+    {% if groups %}
+      <ul class="item-list">
+        {% for group in groups %}
+          <li class="item-card">
+            <div class="item-main">
+              <h3>{{ group.name }}</h3>
+              <p class="item-meta">Schülerkonten: {{ group.student_count }}</p>
+            </div>
+            <div class="join-code">
+              <span class="join-code-label">Beitrittscode</span>
+              <strong>{{ group.join_code[:3] }} {{ group.join_code[3:] }}</strong>
+            </div>
+            <div class="item-actions">
+              <a class="button button--secondary button--small" href="{{ url_for('lehrer_gruppe', group_id=group.id) }}">Übersicht &amp; Schüler</a>
+              <form method="post" action="{{ url_for('lehrer_gruppe_loeschen', group_id=group.id) }}" data-confirm="Gruppe „{{ group.name }}“ und alle Schülerdaten wirklich löschen?">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
+                <button type="submit" class="button button--danger button--small">Gruppe löschen</button>
+              </form>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty-note">
+        Noch keine Gruppe. Erstelle zuerst eine Gruppe, damit Schülerinnen und Schüler mit dem
+        Beitrittscode beitreten können.
+      </p>
+    {% endif %}
+  </section>
+
+  <section class="panel" aria-labelledby="blätter-titel">
+    <div class="panel-head">
+      <h2 id="blätter-titel">Arbeitsblätter</h2>
+      <span class="count">{{ worksheets|length }}</span>
+    </div>
+
+    <p class="panel-note">
+      Jedes Arbeitsblatt braucht nur einen Titel und pro Zeile Aufgabennummer und Lösung.
+    </p>
+    <p class="panel-action">
+      <a class="button button--primary" href="{{ url_for('lehrer_arbeitsblatt_neu') }}">Neues Arbeitsblatt</a>
+    </p>
+
+    {% if worksheets %}
+      <ul class="item-list">
+        {% for worksheet in worksheets %}
+          <li class="item-card">
+            <div class="item-main">
+              <h3>{{ worksheet.title }}</h3>
+              <p class="item-meta">Aufgaben: {{ worksheet.task_count }}</p>
+            </div>
+            <div class="item-actions">
+              <a class="button button--secondary button--small" href="{{ url_for('lehrer_arbeitsblatt_bearbeiten', worksheet_id=worksheet.id) }}">Bearbeiten</a>
+              <form method="post" action="{{ url_for('lehrer_arbeitsblatt_loeschen', worksheet_id=worksheet.id) }}" data-confirm="Arbeitsblatt „{{ worksheet.title }}“ wirklich löschen? Alle Schülerfortschritte zu diesem Arbeitsblatt werden ebenfalls gelöscht.">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
+                <button type="submit" class="button button--danger button--small">Löschen</button>
+              </form>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty-note">
+        Noch keine Arbeitsblätter. Lege ein Arbeitsblatt an; die Lösungen bleiben auf dem Server
+        und werden Schülern nie gezeigt.
+      </p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

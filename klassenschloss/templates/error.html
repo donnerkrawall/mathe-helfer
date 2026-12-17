@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titel }} – Klassenschloss{% endblock %}
+
+{% block content %}
+<section class="message-page" aria-labelledby="fehler-titel">
+  <p class="kicker">Fehler {{ code }}</p>
+  <h1 id="fehler-titel">{{ titel }}</h1>
+  <p class="lead">{{ nachricht }}</p>
+  <p class="form-actions">
+    <a class="button button--primary" href="{{ url_for('startseite') }}">Zur Startseite</a>
+  </p>
+</section>
+{% endblock %}

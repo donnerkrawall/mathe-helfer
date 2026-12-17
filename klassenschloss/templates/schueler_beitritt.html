@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Gruppe beitreten – Klassenschloss{% endblock %}
+
+{% block content %}
+<section class="form-page" aria-labelledby="beitritt-titel">
+  <p class="kicker">Für Schülerinnen und Schüler</p>
+  <h1 id="beitritt-titel">Gruppe beitreten</h1>
+  <p class="lead">
+    Gib den Gruppencode deiner Lehrkraft, deinen Spitznamen und deine eigene vierstellige PIN ein.
+    Du brauchst keine E-Mail und keinen echten Namen.
+  </p>
+
+  {% if errors %}
+    <div class="form-errors" role="alert">
+      <p>Das hat noch nicht geklappt:</p>
+      <ul>
+        {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('schueler_join') }}" class="form-card" novalidate>
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
+
+    <div class="field">
+      <label for="group_code">Gruppencode</label>
+      <input id="group_code" name="group_code" type="text" value="{{ form_data.group_code }}" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="z. B. 123456" />
+      <p class="field-hint">Sechs Ziffern von deiner Lehrkraft.</p>
+    </div>
+
+    <div class="field">
+      <label for="nickname">Spitzname</label>
+      <input id="nickname" name="nickname" type="text" value="{{ form_data.nickname }}" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. Mika" />
+      <p class="field-hint">2 bis 24 Zeichen. Wähle einen Namen, den du dir gut merken kannst.</p>
+    </div>
+
+    <div class="field">
+      <label for="pin">Deine 4-stellige PIN</label>
+      <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" />
+      <p class="field-hint">Genau 4 Ziffern. Merke sie dir gut – ohne PIN kommst du nicht mehr in dein Konto.</p>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="button button--primary">Beitreten</button>
+    </div>
+  </form>
+
+  <p class="form-switch">
+    Schon dabei? Melde dich mit denselben Angaben wieder an. Deine Lehrkraft kann dir den
+    Gruppencode noch einmal nennen.
+  </p>
+</section>
+{% endblock %}

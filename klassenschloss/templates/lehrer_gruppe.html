@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Gruppe {{ group.name }} – Klassenschloss{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('lehrer_dashboard') }}">Zurück zur Übersicht</a>
+
+<div class="page-head">
+  <div>
+    <p class="kicker">Gruppe</p>
+    <h1>Gruppe „{{ group.name }}“</h1>
+    <p class="lead">
+      Beitrittscode: <strong class="join-code-inline">{{ group.join_code[:3] }} {{ group.join_code[3:] }}</strong>
+    </p>
+  </div>
+</div>
+
+<section class="panel" aria-labelledby="uebersicht-titel">
+  <div class="panel-head">
+    <h2 id="uebersicht-titel">Wer hat welches Schloss geöffnet?</h2>
+  </div>
+  <p class="panel-note">
+    Schülerkonten: {{ students|length }} · Arbeitsblätter: {{ worksheets|length }} ·
+    Geöffnete Schlösser: {{ opened_count }}
+  </p>
+
+  {% if students and worksheets %}
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Schloss-Übersicht der Gruppe">
+      <table class="overview-table">
+        <thead>
+          <tr>
+            <th scope="col">Schüler</th>
+            {% for worksheet in worksheets %}
+              <th scope="col">{{ worksheet.title }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in students %}
+            <tr>
+              <th scope="row">{{ student.nickname }}</th>
+              {% for worksheet in worksheets %}
+                {% set row = progress.get(student.id, {}).get(worksheet.id) %}
+                <td>
+                  {% if row and row.unlocked_at %}
+                    <span class="state state--open">Geöffnet</span>
+                    <span class="state-meta">
+                      {{ row.attempts }} {% if row.attempts == 1 %}Versuch{% else %}Versuche{% endif %}
+                    </span>
+                  {% elif row and row.attempts > 0 %}
+                    <span class="state state--closed">Noch zu</span>
+                    <span class="state-meta">
+                      {{ row.attempts }} {% if row.attempts == 1 %}Versuch{% else %}Versuche{% endif %}
+                    </span>
+                  {% else %}
+                    <span class="state-meta">Noch nicht versucht</span>
+                  {% endif %}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% elif not students %}
+    <p class="empty-note">
+      Noch keine Schülerin und noch kein Schüler beigetreten. Teile den Beitrittscode, damit die
+      Gruppe starten kann.
+    </p>
+  {% else %}
+    <p class="empty-note">
+      Es gibt noch keine Arbeitsblätter. Lege zuerst ein Arbeitsblatt an, damit die Übersicht
+      Fortschritte anzeigen kann.
+    </p>
+  {% endif %}
+</section>
+
+<section class="panel panel--danger-zone" aria-labelledby="loeschen-titel">
+  <h2 id="loeschen-titel">Gruppe löschen</h2>
+  <p class="panel-note">
+    Dabei werden die Gruppe, alle Schülerkonten, gespeicherten Antworten und Schloss-Fortschritte
+    dieser Gruppe gelöscht. Das lässt sich nicht rückgängig machen.
+  </p>
+  <form method="post" action="{{ url_for('lehrer_gruppe_loeschen', group_id=group.id) }}" data-confirm="Gruppe „{{ group.name }}“ und alle Schülerdaten wirklich löschen?">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
+    <button type="submit" class="button button--danger">Gruppe samt Schülerdaten löschen</button>
+  </form>
+</section>
+{% endblock %}

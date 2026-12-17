@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Meine Arbeitsblätter – Klassenschloss{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="kicker">Gruppe „{{ student.group_name }}“</p>
+    <h1>Hallo, {{ student.nickname }}!</h1>
+    <p class="lead">Wähle ein Arbeitsblatt. Deine Ergebnisse werden gespeichert.</p>
+  </div>
+</div>
+
+{% if worksheets %}
+  <ul class="worksheet-list">
+    {% for worksheet in worksheets %}
+      {% set row = progress.get(worksheet.id) %}
+      <li class="worksheet-card">
+        <div class="worksheet-card-main">
+          <h2>{{ worksheet.title }}</h2>
+          <p class="item-meta">Aufgaben: {{ worksheet.task_count }}</p>
+        </div>
+        <div class="worksheet-status">
+          {% if row and row.unlocked_at %}
+            <span class="state state--open">Schloss geöffnet</span>
+          {% elif row and row.paused_until and row.paused_until > now %}
+            <span class="state state--closed">Kurz gesperrt</span>
+            <span class="state-meta">
+              {{ row.attempts }} {% if row.attempts == 1 %}Versuch{% else %}Versuche{% endif %}
+            </span>
+          {% elif row and row.attempts > 0 %}
+            <span class="state state--closed">Schloss noch zu</span>
+            <span class="state-meta">
+              {{ row.attempts }} {% if row.attempts == 1 %}Versuch{% else %}Versuche{% endif %}
+            </span>
+          {% else %}
+            <span class="state-meta">Noch nicht versucht</span>
+          {% endif %}
+        </div>
+        <a class="button button--primary" href="{{ url_for('schueler_arbeitsblatt', worksheet_id=worksheet.id) }}">Arbeitsblatt öffnen</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="empty-box">
+    <p>Deine Lehrkraft hat noch keine Arbeitsblätter angelegt. Schau später noch einmal vorbei.</p>
+  </div>
+{% endif %}
+{% endblock %}
