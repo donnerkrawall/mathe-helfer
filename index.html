@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F9F6" />
+    <meta
+      name="description"
+      content="Mathe Helfer: Gleichungen, Brüche und Prozentrechnung mit Rechenweg. Kostenlos, offline und ohne Anmeldung."
+    />
+    <title>Mathe Helfer – Schritt für Schritt zur Lösung</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">x</span>
+          <span class="brand-name">Mathe Helfer</span>
+        </div>
+        <p class="header-note">Offline nutzbar.<br />Ohne Anmeldung.</p>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <h1 id="hero-title">Schritt für Schritt<br />zur Lösung.</h1>
+          <p class="hero-text">
+            Gib eine Gleichung, einen Bruch oder eine Prozentaufgabe ein. Du bekommst die Lösung
+            und den Rechenweg, den du nachvollziehen kannst.
+          </p>
+        </section>
+
+        <section class="workspace" aria-labelledby="workspace-title">
+          <h2 id="workspace-title" class="sr-only">Aufgaben lösen</h2>
+
+          <div class="tabs" role="tablist" aria-label="Themen">
+            <button
+              id="tab-equations"
+              class="tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-equations"
+              tabindex="0"
+            >
+              Gleichungen
+            </button>
+            <button
+              id="tab-fractions"
+              class="tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-fractions"
+              tabindex="-1"
+            >
+              Brüche
+            </button>
+            <button
+              id="tab-percent"
+              class="tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-percent"
+              tabindex="-1"
+            >
+              Prozentrechnung
+            </button>
+          </div>
+
+          <!-- Gleichungen -->
+          <section
+            id="panel-equations"
+            class="workspace-panel"
+            role="tabpanel"
+            aria-labelledby="tab-equations"
+          >
+            <div class="workbench">
+              <form id="equation-form" class="input-pane" novalidate>
+                <h2 class="pane-heading">Aufgabe</h2>
+
+                <div class="field">
+                  <label class="field-label" for="equation-input">Gleichung</label>
+                  <input
+                    id="equation-input"
+                    class="math-field"
+                    type="text"
+                    name="equation"
+                    placeholder="z. B. 2x + 5 = 13"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    enterkeyhint="done"
+                    aria-describedby="equation-hint equation-error"
+                  />
+                  <p id="equation-hint" class="field-hint">
+                    Erlaubt sind +, −, ·, :, ^ und Klammern. Die Variable heißt x. Schreibe x² als
+                    x^2.
+                  </p>
+                  <p id="equation-error" class="form-error" role="alert" hidden></p>
+                </div>
+
+                <button class="button" type="submit">Gleichung lösen</button>
+
+                <div class="examples">
+                  <p class="examples-label">Beispiele</p>
+                  <ul class="example-list">
+                    <li>
+                      <button class="example-link" type="button" data-example="2x + 5 = 13">
+                        2x + 5 = 13
+                      </button>
+                    </li>
+                    <li>
+                      <button class="example-link" type="button" data-example="x^2 - 5x + 6 = 0">
+                        x^2 - 5x + 6 = 0
+                      </button>
+                    </li>
+                    <li>
+                      <button class="example-link" type="button" data-example="3(x - 1) = 2x + 4">
+                        3(x - 1) = 2x + 4
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </form>
+
+              <div id="equation-result" class="result-pane" aria-live="polite">
+                <div class="empty-state">
+                  <p class="empty-glyph" aria-hidden="true">x = ?</p>
+                  <p class="empty-title">Noch keine Aufgabe.</p>
+                  <p class="empty-text">
+                    Gib links eine Gleichung ein. Hier erscheint dann die Lösung mit Rechenweg.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Brüche -->
+          <section
+            id="panel-fractions"
+            class="workspace-panel"
+            role="tabpanel"
+            aria-labelledby="tab-fractions"
+            hidden
+          >
+            <div class="workbench">
+              <form id="fraction-form" class="input-pane" novalidate>
+                <h2 class="pane-heading">Aufgabe</h2>
+
+                <div class="mode-switch" role="group" aria-label="Rechenart für Brüche">
+                  <button
+                    class="mode-button is-active"
+                    type="button"
+                    data-fraction-mode="calculate"
+                    aria-pressed="true"
+                  >
+                    Rechnen
+                  </button>
+                  <button
+                    class="mode-button"
+                    type="button"
+                    data-fraction-mode="reduce"
+                    aria-pressed="false"
+                  >
+                    Kürzen
+                  </button>
+                  <button
+                    class="mode-button"
+                    type="button"
+                    data-fraction-mode="decimal"
+                    aria-pressed="false"
+                  >
+                    Dezimalzahl
+                  </button>
+                </div>
+
+                <div id="fraction-fields-calculate" class="fraction-fields">
+                  <div class="fraction-grid">
+                    <div class="fraction-group">
+                      <span class="field-label" id="fraction-first-label">Erster Bruch</span>
+                      <div
+                        class="fraction-inputs"
+                        role="group"
+                        aria-labelledby="fraction-first-label"
+                      >
+                        <label class="sr-only" for="fraction-n1">Zähler des ersten Bruchs</label>
+                        <input
+                          id="fraction-n1"
+                          class="fraction-input"
+                          type="text"
+                          inputmode="numeric"
+                          autocomplete="off"
+                          placeholder="1"
+                        />
+                        <span class="fraction-bar" aria-hidden="true"></span>
+                        <label class="sr-only" for="fraction-d1">Nenner des ersten Bruchs</label>
+                        <input
+                          id="fraction-d1"
+                          class="fraction-input"
+                          type="text"
+                          inputmode="numeric"
+                          autocomplete="off"
+                          placeholder="2"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="fraction-op">
+                      <label class="field-label" for="fraction-op">Zeichen</label>
+                      <select id="fraction-op" class="operator-select" aria-label="Rechenzeichen">
+                        <option value="add" selected>+</option>
+                        <option value="sub">−</option>
+                        <option value="mul">·</option>
+                        <option value="div">:</option>
+                      </select>
+                    </div>
+
+                    <div class="fraction-group">
+                      <span class="field-label" id="fraction-second-label">Zweiter Bruch</span>
+                      <div
+                        class="fraction-inputs"
+                        role="group"
+                        aria-labelledby="fraction-second-label"
+                      >
+                        <label class="sr-only" for="fraction-n2">Zähler des zweiten Bruchs</label>
+                        <input
+                          id="fraction-n2"
+                          class="fraction-input"
+                          type="text"
+                          inputmode="numeric"
+                          autocomplete="off"
+                          placeholder="1"
+                        />
+                        <span class="fraction-bar" aria-hidden="true"></span>
+                        <label class="sr-only" for="fraction-d2">Nenner des zweiten Bruchs</label>
+                        <input
+                          id="fraction-d2"
+                          class="fraction-input"
+                          type="text"
+                          inputmode="numeric"
+                          autocomplete="off"
+                          placeholder="3"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="field-hint">
+                    Zähler und Nenner sind ganze Zahlen. Der Nenner darf nicht 0 sein.
+                  </p>
+
+                  <div class="examples">
+                    <p class="examples-label">Beispiel</p>
+                    <button
+                      class="example-link"
+                      type="button"
+                      id="fraction-example-calculate"
+                    >
+                      1/2 + 1/3
+                    </button>
+                  </div>
+                </div>
+
+                <div id="fraction-fields-single" class="fraction-fields" hidden>
+                  <div class="fraction-group fraction-group--single">
+                    <span class="field-label" id="fraction-single-label">Bruch</span>
+                    <div
+                      class="fraction-inputs fraction-inputs--single"
+                      role="group"
+                      aria-labelledby="fraction-single-label"
+                    >
+                      <label class="sr-only" for="fraction-single-n">Zähler</label>
+                      <input
+                        id="fraction-single-n"
+                        class="fraction-input"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="18"
+                      />
+                      <span class="fraction-bar" aria-hidden="true"></span>
+                      <label class="sr-only" for="fraction-single-d">Nenner</label>
+                      <input
+                        id="fraction-single-d"
+                        class="fraction-input"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="24"
+                      />
+                    </div>
+                  </div>
+
+                  <p class="field-hint">
+                    Zähler und Nenner sind ganze Zahlen. Der Nenner darf nicht 0 sein.
+                  </p>
+
+                  <div class="examples" data-single-example-row="reduce">
+                    <p class="examples-label">Beispiel</p>
+                    <button class="example-link" type="button" data-single-example="18/24">
+                      18/24
+                    </button>
+                  </div>
+
+                  <div class="examples" data-single-example-row="decimal" hidden>
+                    <p class="examples-label">Beispiel</p>
+                    <button class="example-link" type="button" data-single-example="5/8">
+                      5/8
+                    </button>
+                  </div>
+                </div>
+
+                <p id="fraction-error" class="form-error" role="alert" hidden></p>
+
+                <button id="fraction-submit" class="button" type="submit">
+                  <span id="fraction-submit-label">Brüche berechnen</span>
+                </button>
+              </form>
+
+              <div id="fraction-result" class="result-pane" aria-live="polite">
+                <div class="empty-state">
+                  <p class="empty-glyph empty-glyph--fraction" aria-hidden="true">
+                    <span>?</span>
+                    <span class="empty-glyph-bar"></span>
+                    <span>?</span>
+                  </p>
+                  <p class="empty-title">Noch keine Rechnung.</p>
+                  <p class="empty-text">
+                    Gib links zwei Brüche ein oder wandle einen Bruch um. Hier erscheint dann das
+                    Ergebnis mit Rechenweg.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Prozentrechnung -->
+          <section
+            id="panel-percent"
+            class="workspace-panel"
+            role="tabpanel"
+            aria-labelledby="tab-percent"
+            hidden
+          >
+            <div class="workbench">
+              <form id="percent-form" class="input-pane" novalidate>
+                <h2 class="pane-heading">Aufgabe</h2>
+
+                <div class="mode-switch" role="group" aria-label="Was möchtest du berechnen?">
+                  <button
+                    class="mode-button is-active"
+                    type="button"
+                    data-percent-mode="percentValue"
+                    aria-pressed="true"
+                  >
+                    Prozentwert
+                  </button>
+                  <button
+                    class="mode-button"
+                    type="button"
+                    data-percent-mode="baseValue"
+                    aria-pressed="false"
+                  >
+                    Grundwert
+                  </button>
+                  <button
+                    class="mode-button"
+                    type="button"
+                    data-percent-mode="percentage"
+                    aria-pressed="false"
+                  >
+                    Prozentsatz
+                  </button>
+                </div>
+
+                <div class="percent-fields" data-percent-fields="percentValue">
+                  <div class="field">
+                    <label class="field-label" for="percent-value-g">Grundwert G</label>
+                    <input
+                      id="percent-value-g"
+                      class="text-input"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="z. B. 200"
+                    />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="percent-value-p">Prozentsatz p</label>
+                    <div class="input-affix">
+                      <input
+                        id="percent-value-p"
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder="z. B. 25"
+                      />
+                      <span class="input-affix__suffix" aria-hidden="true">%</span>
+                    </div>
+                  </div>
+                  <p class="field-hint percent-fields__hint">
+                    Gesucht: der Prozentwert W. Beispiel: Wie viel sind 25 % von 200?
+                  </p>
+                  <div class="examples percent-fields__examples">
+                    <p class="examples-label">Beispiel</p>
+                    <button
+                      class="example-link"
+                      type="button"
+                      data-percent-example="percentValue"
+                    >
+                      25 % von 200
+                    </button>
+                  </div>
+                </div>
+
+                <div class="percent-fields" data-percent-fields="baseValue" hidden>
+                  <div class="field">
+                    <label class="field-label" for="percent-base-w">Prozentwert W</label>
+                    <input
+                      id="percent-base-w"
+                      class="text-input"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="z. B. 50"
+                    />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="percent-base-p">Prozentsatz p</label>
+                    <div class="input-affix">
+                      <input
+                        id="percent-base-p"
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder="z. B. 25"
+                      />
+                      <span class="input-affix__suffix" aria-hidden="true">%</span>
+                    </div>
+                  </div>
+                  <p class="field-hint percent-fields__hint">
+                    Gesucht: der Grundwert G. Beispiel: 50 sind 25 % von welcher Zahl?
+                  </p>
+                  <div class="examples percent-fields__examples">
+                    <p class="examples-label">Beispiel</p>
+                    <button class="example-link" type="button" data-percent-example="baseValue">
+                      50 sind 25 %
+                    </button>
+                  </div>
+                </div>
+
+                <div class="percent-fields" data-percent-fields="percentage" hidden>
+                  <div class="field">
+                    <label class="field-label" for="percent-rate-w">Prozentwert W</label>
+                    <input
+                      id="percent-rate-w"
+                      class="text-input"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="z. B. 50"
+                    />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="percent-rate-g">Grundwert G</label>
+                    <input
+                      id="percent-rate-g"
+                      class="text-input"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="z. B. 200"
+                    />
+                  </div>
+                  <p class="field-hint percent-fields__hint">
+                    Gesucht: der Prozentsatz p. Beispiel: Wie viel Prozent sind 50 von 200?
+                  </p>
+                  <div class="examples percent-fields__examples">
+                    <p class="examples-label">Beispiel</p>
+                    <button class="example-link" type="button" data-percent-example="percentage">
+                      50 von 200
+                    </button>
+                  </div>
+                </div>
+
+                <p id="percent-error" class="form-error" role="alert" hidden></p>
+
+                <button id="percent-submit" class="button" type="submit">
+                  <span id="percent-submit-label">Prozentwert berechnen</span>
+                </button>
+              </form>
+
+              <div id="percent-result" class="result-pane" aria-live="polite">
+                <div class="empty-state">
+                  <p class="empty-glyph" aria-hidden="true">? %</p>
+                  <p class="empty-title">Noch keine Aufgabe.</p>
+                  <p class="empty-text">
+                    Gib links zwei Werte ein. Hier erscheint dann das Ergebnis mit Rechenweg.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p class="site-footer__brand">Mathe Helfer</p>
+        <p class="site-footer__note">
+          Alle Berechnungen laufen auf deinem Gerät. Keine Anmeldung, keine Datenübertragung.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "mathe-helfer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ein einfacher Mathe-Helfer für Schüler im Browser: Gleichungen, Brüche und Prozentrechnung mit Rechenweg.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/stix-two-text": "^5.3.1"
+  }
+}
