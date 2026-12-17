@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#F6F7F4" />
+    <meta name="theme-color" content="#312e2b" />
+    <meta name="color-scheme" content="dark" />
     <meta name="csrf-token" content="{{ csrf_token }}" />
     <meta
       name="description"
@@ -17,8 +18,8 @@
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-    <header class="site-header">
-      <div class="wrap header-inner">
+    <div class="app-shell">
+      <aside class="sidebar">
         <a class="brand" href="{{ url_for('startseite') }}">
           <span class="brand-mark" aria-hidden="true">
             <svg
@@ -30,7 +31,7 @@
               stroke-linejoin="round"
               focusable="false"
             >
-              <rect x="5" y="11" width="14" height="10" rx="1.5" />
+              <rect x="5" y="11" width="14" height="10" rx="2" />
               <path d="M8 11V8a4 4 0 0 1 8 0v3" />
               <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
               <path d="M12 16.7v1.8" />
@@ -41,43 +42,151 @@
 
         <nav class="site-nav" aria-label="Hauptmenü">
           {% if current_teacher %}
-            <a href="{{ url_for('lehrer_dashboard') }}">Meine Übersicht</a>
+            <a
+              href="{{ url_for('lehrer_dashboard') }}"
+              {% if request.endpoint in ['lehrer_dashboard', 'lehrer_gruppe', 'lehrer_arbeitsblatt_neu', 'lehrer_arbeitsblatt_bearbeiten'] %}class="is-active" aria-current="page"{% endif %}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="4" y="4" width="7" height="7" rx="1.5" />
+                <rect x="13" y="4" width="7" height="7" rx="1.5" />
+                <rect x="4" y="13" width="7" height="7" rx="1.5" />
+                <rect x="13" y="13" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>Meine Übersicht</span>
+            </a>
             <form method="post" action="{{ url_for('lehrer_abmelden') }}" class="nav-form">
               <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
-              <button type="submit" class="link-button">Abmelden</button>
+              <button type="submit" class="link-button">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" />
+                  <path d="M15 8l4 4-4 4M19 12H9" />
+                </svg>
+                <span>Abmelden</span>
+              </button>
             </form>
           {% elif current_student %}
-            <a href="{{ url_for('schueler_liste') }}">Arbeitsblätter</a>
+            <a
+              href="{{ url_for('schueler_liste') }}"
+              {% if request.endpoint in ['schueler_liste', 'schueler_arbeitsblatt'] %}class="is-active" aria-current="page"{% endif %}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M7 3h7l4 4v14H7z" />
+                <path d="M14 3v4h4" />
+                <path d="M10 12h5M10 16h5" />
+              </svg>
+              <span>Arbeitsblätter</span>
+            </a>
             <form method="post" action="{{ url_for('schueler_abmelden') }}" class="nav-form">
               <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
-              <button type="submit" class="link-button">Abmelden</button>
+              <button type="submit" class="link-button">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" />
+                  <path d="M15 8l4 4-4 4M19 12H9" />
+                </svg>
+                <span>Abmelden</span>
+              </button>
             </form>
           {% else %}
-            <a href="{{ url_for('lehrer_anmelden') }}">Lehrkraft</a>
-            <a href="{{ url_for('schueler_join') }}">Schüler</a>
+            <a
+              href="{{ url_for('lehrer_anmelden') }}"
+              {% if request.endpoint in ['lehrer_anmelden', 'lehrer_registrieren'] %}class="is-active" aria-current="page"{% endif %}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="8" r="3.2" />
+                <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
+              </svg>
+              <span>Lehrkraft</span>
+            </a>
+            <a
+              href="{{ url_for('schueler_join') }}"
+              {% if request.endpoint == 'schueler_join' %}class="is-active" aria-current="page"{% endif %}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M3 9l9-4 9 4-9 4-9-4z" />
+                <path d="M7 11.2V16c1.4 1.4 3.2 2 5 2s3.6-.6 5-2v-4.8" />
+                <path d="M21 9v5" />
+              </svg>
+              <span>Schüler</span>
+            </a>
           {% endif %}
         </nav>
-      </div>
-    </header>
+      </aside>
 
-    <main id="inhalt" class="wrap main-content">
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-          <div class="flash-stack" role="status" aria-live="polite">
-            {% for category, message in messages %}
-              <div class="flash flash--{{ category }}">{{ message }}</div>
-            {% endfor %}
+      <div class="content-col">
+        <main id="inhalt" class="wrap main-content">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <div class="flash-stack" role="status" aria-live="polite">
+                {% for category, message in messages %}
+                  <div class="flash flash--{{ category }}">{{ message }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+
+          {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+          <div class="wrap">
+            <p>Klassenschloss · Arbeitsblätter als Schloss für Lehrkraft und Schüler</p>
           </div>
-        {% endif %}
-      {% endwith %}
-
-      {% block content %}{% endblock %}
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>Klassenschloss · Arbeitsblätter als Schloss für Lehrkraft und Schüler</p>
+        </footer>
       </div>
-    </footer>
+    </div>
   </body>
 </html>
