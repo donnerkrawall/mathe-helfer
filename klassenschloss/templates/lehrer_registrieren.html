@@ -6,10 +6,7 @@
 <section class="form-page" aria-labelledby="registrieren-titel">
   <p class="kicker">Für Lehrkräfte</p>
   <h1 id="registrieren-titel">Konto erstellen</h1>
-  <p class="lead">
-    Für die Registrierung brauchst du den Lehrer-Einladungscode aus der <code>.env</code>-Datei
-    deiner Schule oder deines Projekts.
-  </p>
+  <p class="lead">Mit Lehrer-Einladungscode aus der <code>.env</code>.</p>
 
   {% if errors %}
     <div class="form-errors" role="alert">
@@ -26,7 +23,7 @@
     <div class="field">
       <label for="username">Benutzername</label>
       <input id="username" name="username" type="text" value="{{ username }}" maxlength="30" autocomplete="username" autocapitalize="off" spellcheck="false" />
-      <p class="field-hint">3 bis 30 Zeichen: Buchstaben, Zahlen, Punkt, Bindestrich oder Unterstrich.</p>
+      <p class="field-hint">3–30 Zeichen.</p>
     </div>
 
     <div class="field">
@@ -43,7 +40,7 @@
     <div class="field">
       <label for="invite_code">Lehrer-Einladungscode</label>
       <input id="invite_code" name="invite_code" type="text" value="{{ invite_code }}" autocomplete="off" autocapitalize="off" spellcheck="false" />
-      <p class="field-hint">Steht in der <code>.env</code>-Datei beim Eintrag <code>LEHRER_EINLADUNGSCODE</code>.</p>
+      <p class="field-hint">Steht in der <code>.env</code>.</p>
     </div>
 
     <div class="form-actions">
@@ -51,6 +48,6 @@
     </div>
   </form>
 
-  <p class="form-switch">Du hast schon ein Konto? <a class="text-link" href="{{ url_for('lehrer_anmelden') }}">Hier anmelden</a></p>
+  <p class="form-switch">Schon ein Konto? <a class="text-link" href="{{ url_for('lehrer_anmelden') }}">Anmelden</a></p>
 </section>
 {% endblock %}

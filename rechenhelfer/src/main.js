@@ -170,7 +170,7 @@ const equationResult = $('#equation-result');
 const EMPTY_EQUATION = {
   glyph: 'x = ?',
   title: 'Noch keine Aufgabe.',
-  text: 'Gib links eine Gleichung ein. Hier erscheint dann die Lösung mit Rechenweg.',
+  text: 'Gib links eine Gleichung ein.',
 };
 
 function setEquationError(message) {
@@ -274,19 +274,19 @@ const FRACTION_MODES = {
   calculate: {
     label: 'Brüche berechnen',
     title: 'Noch keine Rechnung.',
-    text: 'Gib links zwei Brüche ein. Hier erscheint dann das Ergebnis mit Rechenweg.',
+    text: 'Gib links zwei Brüche ein.',
   },
   reduce: {
     label: 'Bruch kürzen',
     title: 'Noch kein Bruch.',
-    text: 'Gib links einen Bruch ein. Er wird vollständig gekürzt und als Dezimalzahl angezeigt.',
+    text: 'Gib links einen Bruch ein.',
     placeholderNumerator: '18',
     placeholderDenominator: '24',
   },
   decimal: {
     label: 'In Dezimalzahl umwandeln',
     title: 'Noch kein Bruch.',
-    text: 'Gib links einen Bruch ein. Er wird in eine Dezimalzahl umgewandelt.',
+    text: 'Gib links einen Bruch ein.',
     placeholderNumerator: '5',
     placeholderDenominator: '8',
   },
@@ -488,7 +488,7 @@ const PERCENT_EXAMPLES = {
 const EMPTY_PERCENT = {
   glyph: '? %',
   title: 'Noch keine Aufgabe.',
-  text: 'Gib links zwei Werte ein. Hier erscheint dann das Ergebnis mit Rechenweg.',
+  text: 'Gib links zwei Werte ein.',
 };
 
 const percentForm = $('#percent-form');

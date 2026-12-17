@@ -7,7 +7,7 @@
   <div>
     <p class="kicker">Für Lehrkräfte</p>
     <h1>Übersicht</h1>
-    <p class="lead">Angemeldet als {{ teacher.username }}. Lege Gruppen und Arbeitsblätter an.</p>
+    <p class="lead">Angemeldet als {{ teacher.username }}.</p>
   </div>
 </div>
 
@@ -48,10 +48,7 @@
         {% endfor %}
       </ul>
     {% else %}
-      <p class="empty-note">
-        Noch keine Gruppe. Erstelle zuerst eine Gruppe, damit Schülerinnen und Schüler mit dem
-        Beitrittscode beitreten können.
-      </p>
+      <p class="empty-note">Noch keine Gruppe.</p>
     {% endif %}
   </section>
 
@@ -61,9 +58,7 @@
       <span class="count">{{ worksheets|length }}</span>
     </div>
 
-    <p class="panel-note">
-      Jedes Arbeitsblatt braucht nur einen Titel und pro Zeile Aufgabennummer und Lösung.
-    </p>
+    <p class="panel-note">Titel, Nummer und Lösung.</p>
     <p class="panel-action">
       <a class="button button--primary" href="{{ url_for('lehrer_arbeitsblatt_neu') }}">Neues Arbeitsblatt</a>
     </p>
@@ -87,10 +82,7 @@
         {% endfor %}
       </ul>
     {% else %}
-      <p class="empty-note">
-        Noch keine Arbeitsblätter. Lege ein Arbeitsblatt an; die Lösungen bleiben auf dem Server
-        und werden Schülern nie gezeigt.
-      </p>
+      <p class="empty-note">Noch keine Arbeitsblätter.</p>
     {% endif %}
   </section>
 </div>

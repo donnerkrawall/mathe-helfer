@@ -41,7 +41,7 @@ jobs:
           cp index.html _site/index.html
           cp -r assets _site/assets
           cp -r rechenhelfer/dist/. _site/rechenhelfer/
-          cp pages/klassenschloss/index.html _site/klassenschloss/index.html
+          cp -r pages/klassenschloss/. _site/klassenschloss/
 
       - name: GitHub Pages vorbereiten
         uses: actions/configure-pages@v5

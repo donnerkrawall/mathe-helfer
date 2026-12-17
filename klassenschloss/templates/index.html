@@ -7,10 +7,7 @@
   <div class="hero-copy">
     <p class="kicker">Mathe-Schulprojekt</p>
     <h1 id="hero-title">Arbeitsblätter als Schloss.</h1>
-    <p class="lead">
-      Die Klasse löst Aufgaben auf Papier und trägt die Ergebnisse hier ein. Wer die Ergebnisse
-      richtig addiert und die Summe als Code eingibt, öffnet das Schloss.
-    </p>
+    <p class="lead">Aufgaben auf Papier. Ergebnisse eintragen. Summe als Code eingeben.</p>
   </div>
   <div class="hero-lock" aria-hidden="true">
     <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
@@ -31,10 +28,7 @@
       </svg>
     </span>
     <h2>Für Lehrkräfte</h2>
-    <p>
-      Gruppen mit Beitrittscode anlegen, Arbeitsblätter nur mit Aufgabennummern und Lösungen
-      pflegen und sehen, wer welches Schloss geöffnet hat.
-    </p>
+    <p>Gruppen anlegen, Arbeitsblätter pflegen, Schlösser sehen.</p>
     <div class="path-actions">
       {% if current_teacher %}
         <a class="button button--primary" href="{{ url_for('lehrer_dashboard') }}">Zur Übersicht</a>
@@ -54,10 +48,7 @@
       </svg>
     </span>
     <h2>Für Schülerinnen und Schüler</h2>
-    <p>
-      Mit Gruppencode, Spitzname und eigener vierstelliger PIN beitreten, Ergebnisse eintragen und
-      die Summe selbst ausrechnen. Keine E-Mail, kein echter Name.
-    </p>
+    <p>Mit Code, Spitzname und PIN beitreten.</p>
     <div class="path-actions">
       {% if current_student %}
         <a class="button button--primary" href="{{ url_for('schueler_liste') }}">Zu meinen Arbeitsblättern</a>
@@ -74,17 +65,17 @@
     <li>
       <span class="step-number" aria-hidden="true">1</span>
       <h3>Aufgaben lösen</h3>
-      <p>Rechne die Aufgaben auf deinem Papier-Arbeitsblatt und trage jedes Ergebnis in das Feld ein.</p>
+      <p>Aufgaben auf Papier rechnen.</p>
     </li>
     <li>
       <span class="step-number" aria-hidden="true">2</span>
       <h3>Selbst addieren</h3>
-      <p>Addiere deine Ergebnisse. Die App zeigt dir die Summe nicht an – das ist deine Aufgabe.</p>
+      <p>Ergebnisse selbst addieren.</p>
     </li>
     <li>
       <span class="step-number" aria-hidden="true">3</span>
       <h3>Code eingeben</h3>
-      <p>Gib deine Summe als Code ein. Stimmt sie, öffnet sich das Schloss. Bei Bedarf hilft ein Tipp.</p>
+      <p>Summe als Code eingeben.</p>
     </li>
   </ol>
 </section>

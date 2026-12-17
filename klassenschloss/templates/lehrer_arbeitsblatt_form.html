@@ -9,10 +9,7 @@
   <div>
     <p class="kicker">Arbeitsblatt</p>
     <h1>{% if worksheet %}Arbeitsblatt bearbeiten{% else %}Neues Arbeitsblatt{% endif %}</h1>
-    <p class="lead">
-      Gib einen Titel ein und trage für jede Aufgabe nur die Aufgabennummer und die Lösung ein.
-      Aufgabentexte und Bilder gehören auf das Papier-Arbeitsblatt, nicht in die App.
-    </p>
+    <p class="lead">Titel und Zeilen mit Nummer und Lösung.</p>
   </div>
 </div>
 
@@ -42,8 +39,7 @@
   <fieldset class="task-fieldset">
     <legend>Aufgaben</legend>
     <p class="field-hint">
-      Nur Aufgabennummer (z. B. 1, 2a) und Lösung. Erlaubt sind ganze und negative Zahlen,
-      Dezimalzahlen mit Komma oder Punkt (z. B. 2,5 oder 2.5) und Brüche wie 3/4.
+      Ganze, Dezimal- (2,5) und Bruchzahlen (3/4).
     </p>
 
     <div id="task-rows" class="task-rows" data-max-rows="80">

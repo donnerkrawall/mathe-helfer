@@ -41,21 +41,15 @@ Voraussetzung: Node.js 22.12 oder neuer und npm (getestet mit Node 24).
 
 ### Klassenschloss – `klassenschloss/`
 
-Klassenschloss macht aus Papier-Arbeitsblättern ein Schloss. Die Lehrkraft legt Gruppen und
-Arbeitsblätter mit Aufgabennummer und Lösung an. Schülerinnen und Schüler tragen ihre Ergebnisse
-ein, addieren sie selbst und öffnen mit der Summe als Code das Schloss. Auf Wunsch gibt eine KI
-einen Tipp, ohne das Endergebnis zu verraten.
+Arbeitsblätter als Schloss. Lehrkraft legt Gruppen und Blätter an. Schüler tragen Ergebnisse ein,
+addieren selbst und öffnen mit der Summe das Schloss.
 
-- **Rollen:** Lehrkraft (Registrierung mit Einladungscode, Gruppen, Arbeitsblätter, Übersicht) und
-  Schülerinnen und Schüler (Gruppencode, Spitzname, eigene 4-stellige PIN, keine E-Mail).
-- **Schloss-Regeln:** exakte Prüfung mit Toleranz 0,01; ab dem 2. falschen Versuch werden falsche
-  Aufgabennummern genannt, ab dem 5. Fehlversuch gibt es nach jedem falschen Versuch 60 Sekunden
-  Pause.
-- **KI-Tipps:** optional über DeepSeek (`DEEPSEEK_API_KEY` in der `.env`, Modell
-  `deepseek-flash`). Ohne Schlüssel funktioniert alles andere trotzdem.
-- **Technik:** Python, Flask, SQLite, reines HTML/CSS/JavaScript, kein Build-Schritt, pytest.
-- **Online:** Klassenschloss ist eine Flask-App und läuft nicht auf GitHub Pages. Es braucht einen
-  Python-Server, zum Beispiel Render oder PythonAnywhere. Die Anleitung steht in der
+- **Rollen:** Lehrkraft und Schüler (Gruppencode, Spitzname, PIN).
+- **Regeln:** exakte Prüfung (Toleranz 0,01), Hinweis ab 2 Fehlversuchen, 60 s Pause ab 5.
+- **KI-Tipps:** optional über DeepSeek (`DEEPSEEK_API_KEY` in der `.env`).
+- **Technik:** Python, Flask, SQLite, pytest.
+- **Online:** [Testversion auf GitHub Pages](https://donnerkrawall.github.io/mathe-helfer/klassenschloss/)
+  (läuft nur im Browser, Daten bleiben lokal). Die volle App braucht einen Python-Server; siehe
   [klassenschloss/README.md](klassenschloss/README.md).
 
 ![Klassenschloss: geöffnetes Schloss mit Aufgaben](docs/klassenschloss.png)
@@ -96,8 +90,8 @@ python -m pytest
 index.html                      Auswahlseite für beide Projekte (statisch, mobil optimiert)
 assets/                         Gestaltung und lokale Schriften der Auswahlseite
 docs/                           Screenshots für diese README
-pages/klassenschloss/           Hinweisseite für GitHub Pages (Klassenschloss braucht Python)
-.github/workflows/pages.yml     Baut und veröffentlicht Auswahlseite und Mathe Helfer
+pages/klassenschloss/           Klassenschloss-Testversion für GitHub Pages (nur Browser)
+.github/workflows/pages.yml     Baut und veröffentlicht Auswahlseite, Mathe Helfer und Testversion
 rechenhelfer/                   Projekt 1: Mathe Helfer (Vite, JavaScript, Vitest)
   index.html
   src/

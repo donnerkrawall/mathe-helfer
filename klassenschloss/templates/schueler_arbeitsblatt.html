@@ -27,7 +27,7 @@
     </div>
     <div>
       <h2 id="geoeffnet-titel">Schloss geöffnet!</h2>
-      <p>Du hast den Code geknackt. Deine Ergebnisse sind gespeichert.</p>
+      <p>Code stimmt. Ergebnisse gespeichert.</p>
     </div>
   </section>
 {% endif %}
@@ -47,9 +47,9 @@
         <h2 id="aufgaben-titel">Aufgaben</h2>
         <p class="panel-note">
           {% if unlocked %}
-            Deine Ergebnisse sind gespeichert.
+            Ergebnisse gespeichert.
           {% else %}
-            Trage deine Ergebnisse ein und speichere sie zwischendurch.
+            Ergebnisse eintragen und speichern.
           {% endif %}
         </p>
       </div>
@@ -99,8 +99,7 @@
               <h4>Tipp für Aufgabe {{ task.label }}</h4>
               {% if tips_enabled %}
                 <p class="field-hint">
-                  Tippe die Aufgabe ab oder mache ein Foto. Das Foto wird nur für den Tipp
-                  verschickt und nicht gespeichert. Die KI nennt nie das Endergebnis.
+                  Aufgabe abtippen oder Foto. Wird nicht gespeichert. Keine Lösung.
                 </p>
                 <div class="field">
                   <label for="tip-text-{{ task.id }}">Aufgabe abtippen</label>
@@ -109,7 +108,7 @@
                 <div class="field">
                   <label for="tip-image-{{ task.id }}">Oder Foto aufnehmen oder auswählen</label>
                   <input id="tip-image-{{ task.id }}" type="file" accept="image/jpeg,image/png,image/webp" data-tip-image />
-                  <p class="field-hint">JPG, PNG oder WEBP, höchstens 5 MB. Das Foto wird nicht gespeichert.</p>
+                  <p class="field-hint">JPG, PNG, WEBP, max. 5 MB.</p>
                 </div>
                 <div class="tip-actions">
                   <button type="button" class="button button--primary button--small" data-tip-submit>{% if used == 0 %}Tipp holen{% else %}Noch einen Tipp holen{% endif %}</button>
@@ -118,10 +117,7 @@
                 <p class="tip-feedback" role="status" aria-live="polite" data-tip-feedback hidden></p>
                 <div class="tip-result" data-tip-result hidden></div>
               {% else %}
-                <p class="tip-disabled-note">
-                  Die KI-Tipps sind gerade nicht eingerichtet. Frag deine Lehrkraft. Alle anderen
-                  Funktionen funktionieren normal.
-                </p>
+                <p class="tip-disabled-note">KI-Tipps sind gerade nicht eingerichtet. Alle anderen Funktionen funktionieren normal.</p>
                 <div class="tip-actions">
                   <button type="button" class="button button--ghost button--small" data-tip-close>Schließen</button>
                 </div>
@@ -137,10 +133,7 @@
         <div class="lock-panel-head">
           <div>
             <h2 id="schloss-titel">Schloss öffnen</h2>
-            <p class="panel-note">
-              Addiere deine Ergebnisse selbst. Gib die Summe als Code ein. Die App zeigt die Summe
-              nie an.
-            </p>
+            <p class="panel-note">Summe selbst addieren. Code eingeben.</p>
           </div>
           <div class="lock-mini" aria-hidden="true">
             <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">

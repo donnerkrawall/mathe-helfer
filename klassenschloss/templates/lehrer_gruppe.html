@@ -20,8 +20,7 @@
     <h2 id="uebersicht-titel">Wer hat welches Schloss geöffnet?</h2>
   </div>
   <p class="panel-note">
-    Schülerkonten: {{ students|length }} · Arbeitsblätter: {{ worksheets|length }} ·
-    Geöffnete Schlösser: {{ opened_count }}
+    Schüler: {{ students|length }} · Blätter: {{ worksheets|length }} · Offen: {{ opened_count }}
   </p>
 
   {% if students and worksheets %}
@@ -63,24 +62,15 @@
       </table>
     </div>
   {% elif not students %}
-    <p class="empty-note">
-      Noch keine Schülerin und noch kein Schüler beigetreten. Teile den Beitrittscode, damit die
-      Gruppe starten kann.
-    </p>
+    <p class="empty-note">Noch keine Schüler.</p>
   {% else %}
-    <p class="empty-note">
-      Es gibt noch keine Arbeitsblätter. Lege zuerst ein Arbeitsblatt an, damit die Übersicht
-      Fortschritte anzeigen kann.
-    </p>
+    <p class="empty-note">Noch keine Arbeitsblätter.</p>
   {% endif %}
 </section>
 
 <section class="panel panel--danger-zone" aria-labelledby="loeschen-titel">
   <h2 id="loeschen-titel">Gruppe löschen</h2>
-  <p class="panel-note">
-    Dabei werden die Gruppe, alle Schülerkonten, gespeicherten Antworten und Schloss-Fortschritte
-    dieser Gruppe gelöscht. Das lässt sich nicht rückgängig machen.
-  </p>
+  <p class="panel-note">Löscht Gruppe, Schüler und Ergebnisse. Nicht rückgängig.</p>
   <form method="post" action="{{ url_for('lehrer_gruppe_loeschen', group_id=group.id) }}" data-confirm="Gruppe „{{ group.name }}“ und alle Schülerdaten wirklich löschen?">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
     <button type="submit" class="button button--danger">Gruppe samt Schülerdaten löschen</button>
