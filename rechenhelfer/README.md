@@ -3,7 +3,7 @@
 Mathe Helfer ist ein einfacher Mathe-Helfer für den Browser. Schülerinnen und Schüler geben eine
 Aufgabe ein und bekommen die Lösung mit einem schrittweisen Rechenweg auf Deutsch. Die App besteht
 aus reinem JavaScript, läuft vollständig im Browser und braucht keine Anmeldung, keine externen
-APIs und keine API-Keys.
+APIs und keine API-Keys. Sie liegt im Ordner `rechenhelfer/` dieses Repositories.
 
 ![Übersicht von Mathe Helfer](docs/screenshots/uebersicht.png)
 
@@ -47,9 +47,11 @@ APIs und keine API-Keys.
 
 ## Start
 
-Voraussetzung: Node.js 22.12 oder neuer und npm (getestet mit Node 24).
+Voraussetzung: Node.js 22.12 oder neuer und npm (getestet mit Node 24). Alle Befehle werden im
+Ordner `rechenhelfer/` ausgeführt:
 
 ```bash
+cd rechenhelfer
 npm install
 npm run dev
 ```
